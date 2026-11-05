@@ -13,7 +13,7 @@ Future<List<dynamic>> embed(
   };
   var data = {
     'texts': texts,
-    'model': 'embed-v4.0',
+    'model': 'embed-v5.0-pro',
     'input_type': inputType,
     'embedding_types': ['ubinary']
   };
@@ -44,7 +44,7 @@ void main() async {
 
   await connection.execute('DROP TABLE IF EXISTS documents');
   await connection.execute(
-      'CREATE TABLE documents (id bigserial PRIMARY KEY, content text, embedding bit(1536))');
+      'CREATE TABLE documents (id bigserial PRIMARY KEY, content text, embedding bit(2048))');
 
   var input = [
     'The dog is barking',
